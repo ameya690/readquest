@@ -1,0 +1,108 @@
+# Hand-written decodable seed stories.
+#
+# Used (a) as the fallback when generated stories fail validation after the
+# retry budget, and (b) by the fake LLM for offline demos/tests.
+# Every seed must pass the validator at its own level (enforced by tests).
+
+stories:
+  - level: 1
+    title: "Sam Taps"
+    pages:
+      - ["Sam sat.", "Pam sat."]
+      - ["Sam taps a map.", "Pam taps the map."]
+      - ["I tap a mat.", "Pat, pat, pat!"]
+
+  - level: 2
+    title: "Tim and Dan"
+    pages:
+      - ["Tim sits in the sand.", "Tim is in a pit."]
+      - ["Dan tips a pan.", "Sand is in the pan."]
+      - ["Tim and Dan nap.", "The sand is fit to nap in."]
+
+  - level: 3
+    title: "Spot Is Hot"
+    pages:
+      - ["Dad has a dog.", "His dog is Spot."]
+      - ["Spot is hot.", "Spot naps in the hot sand."]
+      - ["Dad has a pot.", "Spot sips and sips."]
+      - ["Spot is not hot!"]
+
+  - level: 4
+    title: "The Red Hen"
+    pages:
+      - ["A red hen sat on a log."]
+      - ["Ben the cat ran to the log.", "I can sit on the log, said Ben."]
+      - ["The red hen did not let Ben sit.", "Ben sat on a bed."]
+      - ["Ben and the hen rest in the sand."]
+
+  - level: 5
+    title: "Kim and the Bug"
+    pages:
+      - ["Kim has a pet bug."]
+      - ["The bug is in a cup.", "Kim sets the cup in the sun."]
+      - ["The bug jumps up!", "It lands on Kim."]
+      - ["We can run and jump, said Kim.", "Run, bug, run!"]
+
+  - level: 6
+    title: "Fox in a Box"
+    pages:
+      - ["A fox sat in a box."]
+      - ["The fox had a red vest."]
+      - ["A big wind hit the box.", "The box went up!"]
+      - ["Yes, the fox can zip up his vest.", "He is snug in the box."]
+
+  - level: 7
+    title: "Jack and the Bell"
+    pages:
+      - ["Jack has a big bell.", "Jack hits the bell."]
+      - ["The bell will buzz.", "A duck sat on the hill."]
+      - ["Buzz, buzz, went the bell."]
+      - ["The duck fell off the hill!", "Jack and the duck had a lot of fun."]
+
+  - level: 8
+    title: "The Fish Ship"
+    pages:
+      - ["Chad has a ship."]
+      - ["The ship is in the mud.", "Chad and his dad tug and tug."]
+      - ["Then the ship is off!", "Chad and his dad dash to the deck."]
+      - ["Splash! A fish is on the deck.", "What a fish!"]
+
+  - level: 9
+    title: "The King and the Ring"
+    pages:
+      - ["The king has a pink ring."]
+      - ["He sang a long song."]
+      - ["The king did a big jump.", "The ring fell in the pond."]
+      - ["Think, think, said the king.", "A frog got the ring!"]
+
+  - level: 10
+    title: "The Lost Pup"
+    pages:
+      - ["The pup jumped and ran.", "Kim yelled and yelled."]
+      - ["She checked the shed.", "She checked the dishes."]
+      - ["The pup napped in the shed."]
+      - ["Kim hugged the pup.", "The pup licked Kim."]
+
+  - level: 11
+    title: "Jake and the Kite"
+    pages:
+      - ["Jake has a kite."]
+      - ["He runs up the hill with his kite."]
+      - ["The wind takes the kite up and up.", "Jake smiles."]
+      - ["What a fine time!", "Then Jake and the kite go home."]
+
+  - level: 12
+    title: "A Gray Day"
+    pages:
+      - ["It is a gray day.", "Rain drips on the street."]
+      - ["Jay and Dee play in the rain."]
+      - ["They leap in the deep mud."]
+      - ["Then they eat a treat."]
+
+  - level: 14
+    title: "The Pig in the Barn"
+    pages:
+      - ["Mark has a big red barn.", "A pig is in the barn."]
+      - ["The pig likes to roll in the dirt."]
+      - ["Mark turns the hose on the pig."]
+      - ["Then the pig is not dirty!"]

@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: readquest
+      POSTGRES_PASSWORD: readquest
+      POSTGRES_DB: readquest
+    ports:
+      - "${READQUEST_DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U readquest"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      READQUEST_DATABASE_URL: postgresql+asyncpg://readquest:readquest@db:5432/readquest
+      READQUEST_PROVIDER: ${READQUEST_PROVIDER:-fake}
+      READQUEST_JWT_SECRET: ${READQUEST_JWT_SECRET:-dev-only-change-me-dev-only-change-me}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

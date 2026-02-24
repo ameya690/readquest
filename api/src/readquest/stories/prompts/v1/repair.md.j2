@@ -1,0 +1,12 @@
+Your previous story did not pass our reading-level checks.
+
+Previous story:
+Title: {{ previous.title }}
+{% for p in previous.pages -%}
+{{ p.sentences | join(" ") }}
+{% endfor %}
+Problems to fix:
+{% for f in failures -%}
+- {{ f }}
+{% endfor %}
+Rewrite the whole story so every problem is fixed. Keep what worked. Follow all the original rules.

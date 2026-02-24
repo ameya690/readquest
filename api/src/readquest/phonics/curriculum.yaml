@@ -1,0 +1,233 @@
+# ReadQuest phonics scope & sequence (v1).
+#
+# A generic systematic-phonics progression written for this project (not a
+# reproduction of any commercial curriculum). Each level introduces
+# grapheme-phoneme correspondences (GPCs) and a few high-frequency "heart"
+# (sight) words. A word is decodable at level N if it can be segmented
+# entirely into GPCs introduced at levels <= N (see decodability.py).
+#
+# Phonemes are ARPAbet as used by the CMU Pronouncing Dictionary, without
+# stress digits. A phoneme may be a sequence (e.g. "x" -> "K S").
+# Graphemes of the form "a_e" are split digraphs (vowel-consonant-silent e).
+#
+# Note on CMUdict: short "o" appears as both AA ("hot") and AO ("dog"), so
+# both are listed for the same grapheme.
+
+version: 1
+levels:
+  - ordinal: 1
+    name: "First sounds: m, s, t, p, short a"
+    description: "Blend CVC words like map, sat, tap."
+    gpcs:
+      - {g: m, p: M, ex: map}
+      - {g: s, p: S, ex: sat}
+      - {g: t, p: T, ex: tap}
+      - {g: p, p: P, ex: pat}
+      - {g: a, p: AE, ex: at}
+    sight_words: [a, I, the]
+
+  - ordinal: 2
+    name: "n, i, f, d"
+    description: "Short i and more continuous sounds."
+    gpcs:
+      - {g: n, p: N, ex: nap}
+      - {g: i, p: IH, ex: tip}
+      - {g: f, p: F, ex: fin}
+      - {g: d, p: D, ex: dip}
+    sight_words: [is, to, and]
+
+  - ordinal: 3
+    name: "short o, c, g, h"
+    description: "Short o and the hard c / g sounds."
+    gpcs:
+      - {g: o, p: AA, ex: hot}
+      - {g: o, p: AO, ex: dog}
+      - {g: c, p: K, ex: cat}
+      - {g: g, p: G, ex: got}
+      - {g: h, p: HH, ex: hat}
+      - {g: s, p: Z, ex: dogs}
+    sight_words: [of, was, his]
+
+  - ordinal: 4
+    name: "short e, b, r, l"
+    description: "Short e and liquid sounds."
+    gpcs:
+      - {g: e, p: EH, ex: bed}
+      - {g: b, p: B, ex: bat}
+      - {g: r, p: R, ex: rat}
+      - {g: l, p: L, ex: log}
+    sight_words: [said, you, put]
+
+  - ordinal: 5
+    name: "short u, k, j, w"
+    description: "All five short vowels are now in play."
+    gpcs:
+      - {g: u, p: AH, ex: cup}
+      - {g: k, p: K, ex: kit}
+      - {g: j, p: JH, ex: jam}
+      - {g: w, p: W, ex: wet}
+    sight_words: [he, she, we, me, be]
+
+  - ordinal: 6
+    name: "v, x, y, z, qu"
+    description: "Less common consonants; x says /ks/."
+    gpcs:
+      - {g: v, p: V, ex: van}
+      - {g: x, p: K S, ex: box}
+      - {g: y, p: Y, ex: "yes"}
+      - {g: z, p: Z, ex: zip}
+      - {g: qu, p: K W, ex: quit}
+    sight_words: [they, do, are]
+
+  - ordinal: 7
+    name: "Double letters: ff, ll, ss, zz, ck"
+    description: "The FLOSS rule and ck after a short vowel."
+    gpcs:
+      - {g: ff, p: F, ex: puff}
+      - {g: ll, p: L, ex: bell}
+      - {g: ss, p: S, ex: kiss}
+      - {g: zz, p: Z, ex: buzz}
+      - {g: ck, p: K, ex: duck}
+    sight_words: [have, give, live]
+
+  - ordinal: 8
+    name: "Digraphs: sh, ch, th, wh"
+    description: "Two letters, one sound."
+    gpcs:
+      - {g: sh, p: SH, ex: ship}
+      - {g: ch, p: CH, ex: chin}
+      - {g: th, p: TH, ex: thin}
+      - {g: th, p: DH, ex: that}
+      - {g: wh, p: W, ex: when}
+    sight_words: [what, where, there, one]
+
+  - ordinal: 9
+    name: "Endings: ng, nk"
+    description: "Nasal endings in sing, bank."
+    gpcs:
+      - {g: ng, p: NG, ex: sing}
+      - {g: nk, p: NG K, ex: bank}
+      - {g: n, p: NG, ex: think}
+    sight_words: [some, come, done]
+
+  - ordinal: 10
+    name: "Suffixes: -es, -ed"
+    description: "Plurals and past tense on words the child can already read."
+    gpcs:
+      - {g: es, p: IH Z, ex: wishes}
+      - {g: es, p: AH Z, ex: boxes}
+      - {g: ed, p: T, ex: jumped}
+      - {g: ed, p: D, ex: filled}
+      - {g: ed, p: IH D, ex: landed}
+      - {g: ed, p: AH D, ex: added}
+    sight_words: [want, from, very]
+
+  - ordinal: 11
+    name: "Long vowels: magic e and open syllables"
+    description: "Vowel-consonant-e, or a vowel ending a syllable (go, ba-sic), says its name."
+    gpcs:
+      - {g: a, p: EY, ex: basic}
+      - {g: e, p: IY, ex: me}
+      - {g: i, p: AY, ex: hi}
+      - {g: o, p: OW, ex: go}
+      - {g: u, p: Y UW, ex: music}
+      - {g: a_e, p: EY, ex: cake}
+      - {g: i_e, p: AY, ex: bike}
+      - {g: o_e, p: OW, ex: home}
+      - {g: u_e, p: UW, ex: rule}
+      - {g: u_e, p: Y UW, ex: cute}
+      - {g: e_e, p: IY, ex: these}
+    sight_words: [could, would, should]
+
+  - ordinal: 12
+    name: "Vowel teams: ee, ea, ai, ay"
+    description: "Long e and long a spelled with two vowels."
+    gpcs:
+      - {g: ee, p: IY, ex: tree}
+      - {g: ea, p: IY, ex: eat}
+      - {g: ai, p: EY, ex: rain}
+      - {g: ay, p: EY, ex: play}
+    sight_words: [friend, again, many]
+
+  - ordinal: 13
+    name: "Long o and long i: oa, ow, igh, y"
+    description: "More vowel teams, and y as a vowel."
+    gpcs:
+      - {g: oa, p: OW, ex: boat}
+      - {g: ow, p: OW, ex: snow}
+      - {g: igh, p: AY, ex: night}
+      - {g: y, p: AY, ex: fly}
+      - {g: y, p: IY, ex: happy}
+    sight_words: [only, every, people]
+
+  - ordinal: 14
+    name: "Bossy r: ar, or, er, ir, ur"
+    description: "R-controlled vowels."
+    gpcs:
+      - {g: ar, p: AA R, ex: car}
+      - {g: or, p: AO R, ex: fork}
+      - {g: er, p: ER, ex: her}
+      - {g: ir, p: ER, ex: bird}
+      - {g: ur, p: ER, ex: turn}
+    sight_words: [water, work, word]
+
+  - ordinal: 15
+    name: "oo, ou, ow"
+    description: "Two sounds of oo; ou and ow as in cloud and cow."
+    gpcs:
+      - {g: oo, p: UW, ex: moon}
+      - {g: oo, p: UH, ex: book}
+      - {g: ou, p: AW, ex: cloud}
+      - {g: ow, p: AW, ex: cow}
+    sight_words: [through, though, four]
+
+  - ordinal: 16
+    name: "oi, oy, aw, au"
+    description: "Diphthongs and the /aw/ sound."
+    gpcs:
+      - {g: oi, p: OY, ex: coin}
+      - {g: oy, p: OY, ex: toy}
+      - {g: aw, p: AO, ex: saw}
+      - {g: au, p: AO, ex: haul}
+    sight_words: [because, laugh, buy]
+
+  - ordinal: 17
+    name: "Soft c and g; dge, tch"
+    description: "c before e/i/y says /s/, g can say /j/."
+    gpcs:
+      - {g: c, p: S, ex: city}
+      - {g: g, p: JH, ex: gem}
+      - {g: ge, p: JH, ex: page}
+      - {g: ce, p: S, ex: face}
+      - {g: dge, p: JH, ex: bridge}
+      - {g: tch, p: CH, ex: catch}
+    sight_words: [busy, eye, ocean]
+
+  - ordinal: 18
+    name: "Silent letters: kn, wr, mb, ph"
+    description: "Letters that hide."
+    gpcs:
+      - {g: kn, p: N, ex: knee}
+      - {g: wr, p: R, ex: write}
+      - {g: mb, p: M, ex: lamb}
+      - {g: ph, p: F, ex: phone}
+    sight_words: [answer, island, often]
+
+  - ordinal: 19
+    name: "Endings: -le, -tion, -ture"
+    description: "Common final syllables."
+    gpcs:
+      - {g: le, p: AH L, ex: table}
+      - {g: tion, p: SH AH N, ex: station}
+      - {g: ture, p: CH ER, ex: picture}
+    sight_words: [special, enough, beautiful]
+
+  - ordinal: 20
+    name: "ew, ue, ie, ey"
+    description: "Less common vowel teams."
+    gpcs:
+      - {g: ew, p: UW, ex: new}
+      - {g: ue, p: UW, ex: blue}
+      - {g: ie, p: IY, ex: field}
+      - {g: ey, p: IY, ex: key}
+    sight_words: [ancient, villain, unique]

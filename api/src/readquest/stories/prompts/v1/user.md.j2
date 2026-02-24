@@ -1,0 +1,20 @@
+Phonics level: {{ level.ordinal }} ({{ level.name }})
+Length: {{ band.words[0] }}-{{ band.words[1] }} words in total.
+
+Allowed letter-sound patterns (grapheme -> sound):
+{% for g in allowed_gpcs -%}
+- {{ g.grapheme }} as in "{{ g.example }}"
+{% endfor %}
+Target patterns to practise (use each at least {{ min_hits }} times):
+{% for g in target_gpcs -%}
+- {{ g.grapheme }} as in "{{ g.example }}"
+{% endfor %}
+Heart words (allowed even though they are not decodable): {{ sight_words | join(", ") }}
+{% if child_name %}
+The reader's name is {{ child_name }}. You may use the name as a character.
+{%- endif %}
+{% if interests %}
+The reader loves: {{ interests | join(", ") }}. Build the story around one of these. You may use the words {{ interests | map("tojson") | join(", ") }} as special words even if they are not decodable.
+{%- endif %}
+
+Example words the reader can already decode: {{ example_words | join(", ") }}.

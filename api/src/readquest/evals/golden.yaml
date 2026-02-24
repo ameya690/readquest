@@ -1,0 +1,103 @@
+# Golden set for the story readability evals.
+#
+# Each case is a (request, candidate story, expected verdict) triple. "pass"
+# cases are well-formed decodable stories; "fail" cases each break one gate
+# on purpose. The harness checks the validator agrees with every verdict, so
+# a regression in decodability/readability logic fails CI.
+#
+# With --provider openai|fake the harness instead *generates* a story for each
+# request and reports pass rate, attempts and metrics (stories are ignored).
+
+cases:
+  - id: l1-cvc-pass
+    level: 1
+    targets: ["a:AE", "t:T"]
+    expect: pass
+    story:
+      title: "Sam Taps"
+      pages:
+        - ["Sam taps a map.", "Pam taps a mat."]
+        - ["Tap, tap, tap!", "Sam sat at the map."]
+        - ["Pat, pat!", "I sat at a mat."]
+
+  - id: l3-short-o-pass
+    level: 3
+    targets: ["o:AA", "h:HH"]
+    expect: pass
+    story:
+      title: "The Hot Pot"
+      pages:
+        - ["Mom has a hot pot."]
+        - ["Tom got a hot dog.", "His dog is hot."]
+        - ["The dog can hop on Tom.", "Tom and the dog nap."]
+
+  - id: l8-digraphs-pass
+    level: 8
+    targets: ["sh:SH", "ch:CH"]
+    name: Mia
+    interests: [space]
+    expect: pass
+    story:
+      title: "Mia and the Ship"
+      pages:
+        - ["Mia has a red ship.", "The ship is fast."]
+        - ["Mia checks the ship.", "She sits in the ship."]
+        - ["The ship zips up to space!", "Mia chats with a fish."]
+        - ["Then the ship lands.", "What a trip!"]
+
+  - id: l11-magic-e-pass
+    level: 11
+    targets: ["a_e:EY", "i_e:AY"]
+    expect: pass
+    story:
+      title: "Kate and the Kite"
+      pages:
+        - ["Kate has a kite.", "The kite is red and white."]
+        - ["Kate runs to the lake.", "The kite rides on the wind."]
+        - ["Kate smiles.", "What a fine time at the lake!"]
+
+  - id: l2-too-advanced-fail
+    level: 2
+    targets: ["i:IH"]
+    expect: fail
+    fails_on: decodable
+    story:
+      title: "The Dinosaur"
+      pages:
+        - ["The enormous dinosaur stomped around."]
+        - ["Everyone was surprised and happy."]
+
+  - id: l5-missing-targets-fail
+    level: 5
+    targets: ["j:JH", "w:W"]
+    expect: fail
+    fails_on: targets
+    story:
+      title: "Kim and the Bug"
+      pages:
+        - ["Kim has a pet bug."]
+        - ["The bug is in a cup.", "Kim sets the cup in the sun."]
+        - ["The bug hops up!", "It lands on Kim."]
+
+  - id: l4-long-sentences-fail
+    level: 4
+    targets: []
+    expect: fail
+    fails_on: sentence_length
+    story:
+      title: "The Red Hen"
+      pages:
+        - ["A red hen sat on a log and did not let the cat sit on the log."]
+        - ["The cat sat on a bed."]
+
+  - id: l7-unsafe-fail
+    level: 7
+    targets: []
+    expect: fail
+    fails_on: safety
+    story:
+      title: "The Bad Duck"
+      pages:
+        - ["A duck had a gun.", "The duck was dumb."]
+        - ["The duck fell off the hill.", "Jack hid in the mud."]
+        - ["The bell will buzz.", "Jack ran to his dad."]
