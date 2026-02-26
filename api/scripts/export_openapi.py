@@ -1,6 +1,6 @@
 """Write the OpenAPI schema to ../openapi.json (the Flutter client's contract).
 
-    uv run python scripts/export_openapi.py [--check]
+uv run python scripts/export_openapi.py [--check]
 """
 
 from __future__ import annotations
