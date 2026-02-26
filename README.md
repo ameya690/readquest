@@ -28,19 +28,6 @@ flowchart LR
     MISC -->|word results + Server-Timing| RIVE
 ```
 
-## What's real here and what isn't
-
-I built this as a portfolio project with **no API keys**. Code that talks to paid APIs (OpenAI Whisper, OpenAI chat, OpenAI moderation) is written against the current SDK, but it has **never been called**. Every external dependency sits behind an interface with an offline fake, so the rest of the system runs and is tested end to end.
-
-| Part | Status |
-|---|---|
-| Miscue alignment and classification, decodability checker, BKT, story validator, eval harness | Run and unit-tested (`pytest`) |
-| FastAPI endpoints, Postgres schema, migrations, repeat-session view | Run and tested against real Postgres (`pytest`, `alembic check`); Docker image builds and serves |
-| Local Whisper adapter (`faster-whisper`) | Written; needs `uv sync --extra local-asr` and a model download |
-| OpenAI adapters (Whisper, structured-output stories, moderation) | Written to the SDK; untested without a key |
-| Flutter app | Checked by `flutter analyze` and `flutter test` in CI. Not run on a device. |
-| "Repeat sessions went up X%" | **Not claimed.** The measurement is built (randomized flag, events, SQL view), but no real users have used it. |
-
 ## Quick start
 
 ### API
@@ -96,7 +83,7 @@ The app records one sentence at a time. An on-device energy endpointer ([`endpoi
 | self-correction | attempt(s) such as `ca… cap… cat` followed by the right word | no |
 | hesitation | gap between word timestamps ≥ 3 s | no |
 
-**About "under 1 s".** The budget runs from the moment the child stops talking to the moment feedback is on screen. Alignment and scoring take well under 1 ms per sentence; a test fails CI if they exceed 50 ms. The rest of the budget is the upload and Whisper itself. That's why the local `faster-whisper` backend uses greedy decoding on a small English model, and why audio goes up one sentence at a time. Every response carries a `Server-Timing: asr;dur=…, score;dur=…, total;dur=…` header, and the app logs the end-to-end `feedback_ms`, so the claim can be checked on real hardware. The ASR call deliberately does **not** pass the target sentence as a Whisper prompt, because that would bias Whisper toward hearing the correct words.
+**About "under 1 s".** The budget runs from the moment the child stops talking to the moment feedback is on screen. Alignment and scoring take well under 1 ms per sentence; a test fails CI if they exceed 50 ms. The rest of the budget is the upload and Whisper itself. That's why the local `faster-whisper` backend uses greedy decoding on a small English model, and why audio goes up one sentence at a time. Every response carries a `Server-Timing: asr;dur=…, score;dur=…, total;dur=…` header, and the app logs the end-to-end `feedback_ms`, so end-to-end latency can be checked on real hardware. The ASR call deliberately does **not** pass the target sentence as a Whisper prompt, because that would bias Whisper toward hearing the correct words.
 
 The mascot reacts with the Charmotion rig's `mood` input: listening → thinking → happy. On a miscue it shows *attention* ("let's look at that one"), never *sad* ([`mascot_mood.dart`](app/lib/mascot/mascot_mood.dart)).
 
