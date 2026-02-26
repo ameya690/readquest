@@ -175,7 +175,3 @@ app/
 * Pronunciations from the [CMU Pronouncing Dictionary](http://www.speech.cs.cmu.edu/cgi-bin/cmudict) via the `cmudict` package.
 
 MIT licensed (code). Mascot artwork is under its own license.
-
----
-
-*ReadQuest was originally built in February 2026; that repository was lost, and this is a reconstruction of it.*
